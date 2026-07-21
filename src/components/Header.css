@@ -1,0 +1,141 @@
+.site-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  background: transparent;
+  transition: background 0.35s ease, box-shadow 0.35s ease;
+}
+
+.site-header--scrolled {
+  background: rgba(250, 246, 240, 0.92);
+  backdrop-filter: blur(8px);
+  box-shadow: 0 1px 0 rgba(107, 30, 43, 0.1);
+}
+
+.site-header__inner {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 1.1rem 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.brand__mark {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.1rem;
+  height: 2.1rem;
+  border-radius: 50%;
+  border: 1px solid var(--color-gold);
+  color: var(--color-gold);
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+}
+
+.site-header--scrolled .brand__mark,
+.brand__mark {
+  color: var(--color-burgundy);
+  border-color: var(--color-burgundy);
+}
+
+.brand__name {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  letter-spacing: 0.02em;
+  color: var(--color-burgundy);
+}
+
+.nav-desktop {
+  display: none;
+  gap: 2.25rem;
+}
+
+.nav-link {
+  font-size: 0.92rem;
+  font-weight: 500;
+  color: var(--color-charcoal-soft);
+  letter-spacing: 0.01em;
+  position: relative;
+  padding-bottom: 4px;
+  transition: color 0.25s ease;
+}
+
+.nav-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 0;
+  height: 1px;
+  background: var(--color-gold);
+  transition: width 0.25s ease;
+}
+
+.nav-link:hover {
+  color: var(--color-burgundy);
+}
+
+.nav-link:hover::after {
+  width: 100%;
+}
+
+.nav-toggle {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  background: none;
+  border: none;
+  padding: 0.5rem;
+}
+
+.nav-toggle__bar {
+  width: 22px;
+  height: 2px;
+  background: var(--color-burgundy);
+  transition: transform 0.3s ease, opacity 0.3s ease;
+}
+
+.nav-mobile {
+  max-height: 0;
+  overflow: hidden;
+  background: var(--color-ivory);
+  transition: max-height 0.35s ease;
+  display: flex;
+  flex-direction: column;
+}
+
+.nav-mobile--open {
+  max-height: 320px;
+  box-shadow: 0 1px 0 rgba(107, 30, 43, 0.1);
+}
+
+.nav-mobile__link {
+  padding: 1rem 1.5rem;
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: var(--color-charcoal-soft);
+  border-top: 1px solid rgba(107, 30, 43, 0.08);
+}
+
+@media (min-width: 860px) {
+  .nav-desktop {
+    display: flex;
+  }
+  .nav-toggle,
+  .nav-mobile {
+    display: none;
+  }
+  .site-header__inner {
+    padding: 1.4rem 2.5rem;
+  }
+}
